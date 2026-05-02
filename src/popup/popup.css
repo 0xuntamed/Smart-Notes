@@ -1,134 +1,214 @@
+:root {
+    color-scheme: dark;
+    --bg: #111319;
+    --panel: #1a1f29;
+    --panel-border: rgba(255, 255, 255, 0.08);
+    --panel-hover: #222938;
+    --text: #eff3fb;
+    --muted: #98a2b3;
+    --link: #7cc7ff;
+    --danger: #ff8c8c;
+    --shadow: 0 18px 32px rgba(0, 0, 0, 0.32);
+}
+
 body {
-    width: 320px;
-    height: 400px;
+    width: 360px;
+    min-height: 440px;
     margin: 0;
-    padding: 0;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #1e1e23;
-    color: #f0f0f0;
-    overflow-x: hidden;
+    background:
+        radial-gradient(circle at top, rgba(88, 140, 255, 0.14), transparent 38%),
+        linear-gradient(180deg, #151923 0%, var(--bg) 100%);
+    color: var(--text);
 }
 
 header {
-    background: rgba(30, 30, 35, 0.95);
-    padding: 16px;
-    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.1);
     position: sticky;
     top: 0;
     z-index: 10;
+    padding: 18px 18px 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    background: rgba(17, 19, 25, 0.88);
+    backdrop-filter: blur(14px);
 }
 
 h1 {
     margin: 0;
     font-size: 18px;
-    font-weight: 600;
-    letter-spacing: 0.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.header-copy {
+    margin: 6px 0 0;
+    font-size: 12px;
+    color: var(--muted);
 }
 
 #notes-container {
-    padding: 16px;
     display: flex;
     flex-direction: column;
     gap: 12px;
+    padding: 16px;
 }
 
 .note-card {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 8px;
-    padding: 12px;
-    transition: background 0.2s ease;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 10px;
+    padding: 14px;
+    border: 1px solid var(--panel-border);
+    border-radius: 14px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
+    box-shadow: var(--shadow);
+    transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
 }
 
 .note-card:hover {
-    background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-1px);
+    border-color: rgba(124, 199, 255, 0.28);
+    background: linear-gradient(180deg, rgba(34, 41, 56, 0.95), rgba(26, 31, 41, 0.95));
 }
 
 .note-text {
-    font-size: 14px;
-    line-height: 1.4;
-    color: #fff;
     margin: 0;
-    /* Truncate long text */
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--text);
     display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
     overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
 }
 
 .note-meta {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    font-size: 11px;
-    color: #888;
+    gap: 12px;
+    align-items: flex-end;
+}
+
+.note-source {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
 }
 
 .note-link {
-    color: #4a9eff;
-    text-decoration: none;
-    max-width: 150px;
-    white-space: nowrap;
+    max-width: 220px;
     overflow: hidden;
+    color: var(--link);
+    text-decoration: none;
     text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 12px;
+    font-weight: 600;
 }
 
 .note-link:hover {
     text-decoration: underline;
 }
 
+.note-link.disabled {
+    color: var(--muted);
+    cursor: default;
+    pointer-events: none;
+    text-decoration: none;
+}
+
+.note-date {
+    font-size: 11px;
+    color: var(--muted);
+}
+
 .note-actions {
     display: flex;
+    align-items: center;
     gap: 8px;
 }
 
+.copy-btn,
 .delete-btn {
-    background: none;
-    border: none;
-    color: #ff6b6b;
+    border-radius: 999px;
     cursor: pointer;
     font-size: 11px;
-    padding: 0;
-    opacity: 0.7;
-    transition: opacity 0.2s;
+    font-weight: 600;
+    padding: 7px 10px;
+    transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.copy-btn {
+    border: 1px solid rgba(124, 199, 255, 0.22);
+    background: rgba(124, 199, 255, 0.08);
+    color: var(--link);
+}
+
+.copy-btn:hover {
+    background: rgba(124, 199, 255, 0.14);
+    border-color: rgba(124, 199, 255, 0.34);
+    transform: translateY(-1px);
 }
 
 .delete-btn:hover {
-    opacity: 1;
+    background: rgba(255, 140, 140, 0.14);
+    border-color: rgba(255, 140, 140, 0.32);
+    transform: translateY(-1px);
+}
+
+.delete-btn {
+    border: 1px solid rgba(255, 140, 140, 0.18);
+    background: rgba(255, 140, 140, 0.08);
+    color: var(--danger);
+}
+
+.copy-btn:disabled,
+.delete-btn:disabled {
+    opacity: 0.75;
+    cursor: default;
+    transform: none;
 }
 
 .empty-state {
+    padding: 84px 20px 20px;
     text-align: center;
-    padding-top: 60px;
-    color: #666;
+    color: var(--muted);
 }
 
 .empty-state p {
+    margin: 0 0 8px;
     font-size: 16px;
-    margin-bottom: 8px;
+    color: var(--text);
 }
 
 .empty-state span {
     font-size: 12px;
+    line-height: 1.5;
 }
 
-/* Scrollbar */
+button,
+a {
+    outline: none;
+}
+
+button:focus-visible,
+a:focus-visible {
+    box-shadow: 0 0 0 3px rgba(124, 199, 255, 0.28);
+}
+
 ::-webkit-scrollbar {
-    width: 8px;
+    width: 9px;
 }
 
 ::-webkit-scrollbar-track {
-    background: #1e1e23;
+    background: rgba(255, 255, 255, 0.03);
 }
 
 ::-webkit-scrollbar-thumb {
-    background: #444;
-    border-radius: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: #555;
+    background: rgba(255, 255, 255, 0.24);
 }

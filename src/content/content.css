@@ -1,6 +1,6 @@
 /* Tooltip Container */
 #smart-search-tooltip {
-  position: absolute;
+  position: fixed;
   z-index: 2147483647; /* Max z-index */
   display: flex;
   align-items: center;

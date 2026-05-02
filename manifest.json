@@ -4,9 +4,7 @@
   "version": "1.0",
   "description": "Highlight text to search, copy, or save as a note.",
   "permissions": [
-    "activeTab",
-    "storage",
-    "scripting"
+    "storage"
   ],
   "background": {
     "service_worker": "src/background/background.js"
